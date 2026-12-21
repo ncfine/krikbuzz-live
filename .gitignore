@@ -1,0 +1,14 @@
+# Dependencies & build
+node_modules/
+dist/
+coverage/
+
+# Hidden / confidential / environment files
+.*
+!.gitignore
+!.env.example
+!.github/
+!.github/**
+.env
+.env.*
+*.log
