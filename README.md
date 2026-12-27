@@ -4,6 +4,23 @@
 
 Real-time T20 ball-by-ball cricket broadcast platform built as a single deployable Node 22 service: Fastify REST API, WebSocket fan-out with gap-free replay, pure-reducer scoreboard, deterministic T20 simulator, over-run predictions, moderated fan chat, grounded Ask the Match, background-cached AI commentary, Web Push wicket alerts, and installable PWA.
 
+## Screenshots
+
+### Live Broadcast, AI Highlights, and Ball-by-Ball Commentary
+![Live broadcast view with sticky scoreboard, AI innings highlights, over timeline, and commentary feed](docs/screenshots/01-live-broadcast.jpg)
+
+### Over Run Prediction
+![Over run prediction tab with lock countdown and 0-5, 6-10, 11+ buckets](docs/screenshots/02-predictions.jpg)
+
+### Live Leaderboard
+![Live leaderboard ranked by prediction points](docs/screenshots/03-leaderboard.jpg)
+
+### Moderated Fan Chat
+![Fan chat tab with boundary highlight banner and real-time messages](docs/screenshots/04-fan-chat.jpg)
+
+### Ask the Match (Grounded Stats and Voice Input)
+![Ask the Match tab returning run rate computed directly from stored balls](docs/screenshots/05-ask-the-match.jpg)
+
 ## Architecture
 
 ```mermaid
