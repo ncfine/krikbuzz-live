@@ -5,10 +5,10 @@ coverage/
 
 # Hidden / confidential / environment files
 .*
+.env
+.env.*
 !.gitignore
 !.env.example
 !.github/
 !.github/**
-.env
-.env.*
 *.log
