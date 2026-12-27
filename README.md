@@ -1,5 +1,7 @@
 # Krikbuzz Live
 
+**Live URL:** https://krikbuzz-live-15gk.onrender.com
+
 Real-time T20 ball-by-ball cricket broadcast platform built as a single deployable Node 22 service: Fastify REST API, WebSocket fan-out with gap-free replay, pure-reducer scoreboard, deterministic T20 simulator, over-run predictions, moderated fan chat, grounded Ask the Match, background-cached AI commentary, Web Push wicket alerts, and installable PWA.
 
 ## Architecture
@@ -88,12 +90,17 @@ All errors follow `{"error":{"code":"...","message":"..."}}` with status codes `
 
 ## Tests & Verification
 
-- Full test suite against live Neon Postgres (`npm test`): **21/21 passed** across 4 files:
+- Full test suite against live Neon Postgres (`npm test`): **23/23 passed** across 4 files:
   - `tests/unit/reducer-sim.test.ts` (7/7)
   - `tests/unit/ai.test.ts` (4/4)
   - `tests/unit/moderation.test.ts` (4/4)
-  - `tests/integration/contract.test.ts` (6/6: health, signup/role-ignore/409, admin/401/403/simulate, 404/400, chat 422/429, predictions lock/duplicate/leaderboard)
-- Load test (`npx tsx scripts/load.ts http://127.0.0.1:3000` against built `dist/server/index.js` backed by Neon Postgres):
+  - `tests/integration/contract.test.ts` (8/8: health, signup/role-ignore/409, admin/401/403/simulate, 404/400, matches/balls ascending, ask exact score + prompt-injection refusal, chat 422/429, predictions lock/duplicate/scoring/leaderboard)
+- Production load test (`npx tsx scripts/load.ts https://krikbuzz-live-15gk.onrender.com`):
+  - `clients`: 50, `reconnected`: 10
+  - `range`: `[62, 67]`
+  - `gaps`: 0, `duplicates`: 0
+  - `latencyMs`: p50 `2753`, p95 `2851`, max `2851` (includes client-to-server clock offset; p50-to-max spread is 98 ms across all 50 clients)
+- Local load test (`npx tsx scripts/load.ts http://127.0.0.1:3000` against built `dist/server/index.js` backed by Neon Postgres):
   - `clients`: 50, `reconnected`: 10
   - `range`: `[14, 18]`
   - `gaps`: 0, `duplicates`: 0
